@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f7f5" />
+    <meta name="description" content="向岸：为 22408 少数民族骨干计划备考打造的本地进度、计划与复盘工具。" />
+    <meta property="og:title" content="向岸 · 22408 考研进度管理" />
+    <meta property="og:description" content="把 114 天拆成今天能完成的一小步。进度、计划、每日复盘与每周校准，都只存在你的浏览器里。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="og.png" />
+    <title>向岸 · 22408 进度管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="向岸首页">
+          <span class="brand-mark" aria-hidden="true">岸</span>
+          <span><strong>向岸</strong><small>22408 进度管理</small></span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a class="nav-link active" href="#overview" data-route="overview">概览</a>
+          <a class="nav-link" href="#review" data-route="review">今日复盘</a>
+          <a class="nav-link" href="#history" data-route="history">历史</a>
+          <a class="nav-link" href="#plans" data-route="plans">每日计划</a>
+          <a class="nav-link" href="#weekly" data-route="weekly">周复盘</a>
+        </nav>
+        <span class="storage-note" title="清理浏览器数据会删除记录"><i aria-hidden="true"></i> 数据仅存在本机</span>
+      </header>
+
+      <main>
+        <section class="page active" id="overview" aria-labelledby="overview-title">
+          <div class="hero-grid">
+            <article class="countdown-card">
+              <div class="eyebrow">2027 考研 · 少数民族骨干计划</div>
+              <div class="countdown-row">
+                <div>
+                  <p class="countdown-label">距离初试还有</p>
+                  <h1 id="overview-title"><span id="days-left">114</span><small>天</small></h1>
+                </div>
+                <div class="phase-badge"><span>当前阶段</span><strong id="phase-name">基础收口期</strong></div>
+              </div>
+              <p class="hero-message" id="hero-message">时间紧，但还来得及。先把缺口变成今天能完成的一小步。</p>
+              <div class="hero-meta">
+                <span>目标考试日 <strong id="exam-date-label">2026.12.19</strong></span>
+                <span>每日可用 <strong id="daily-hours-label">9 小时</strong></span>
+                <button class="text-button light" type="button" id="open-settings">调整</button>
+              </div>
+            </article>
+
+            <aside class="today-focus-card">
+              <div class="section-heading compact">
+                <div><span class="eyebrow">TODAY'S FOCUS</span><h2>先补最短板</h2></div>
+                <span class="focus-index">01</span>
+              </div>
+              <p>线代剩余章节 + 操作系统第三章</p>
+              <div class="focus-footer"><span>今天的行动原则</span><strong>每学完一节，立刻用题目验收</strong></div>
+            </aside>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">SUBJECT PROGRESS</span><h2>四科进度</h2></div>
+            <div class="overall-progress"><span>综合进度</span><strong><span id="overall-progress">30</span>%</strong></div>
+          </div>
+
+          <div class="progress-grid" id="progress-grid">
+            <article class="subject-card" data-subject="politics">
+              <div class="subject-top"><span class="subject-icon mint">政</span><span class="status-tag urgent">尽快启动</span></div>
+              <h3>政治</h3><p>基础课程 0 章，先建立每日学习惯性</p>
+              <div class="progress-control">
+                <label class="progress-value"><input class="progress-number" type="number" min="0" max="100" value="0" inputmode="numeric" aria-label="政治进度百分比" /><span>%</span></label>
+                <input class="progress-range" type="range" min="0" max="100" value="0" aria-label="拖动调整政治进度" />
+              </div>
+            </article>
+            <article class="subject-card" data-subject="english">
+              <div class="subject-top"><span class="subject-icon sky">英</span><span class="status-tag steady">持续积累</span></div>
+              <h3>英语</h3><p>单词已完成 2+ 轮，下一步转向阅读验证</p>
+              <div class="progress-control">
+                <label class="progress-value"><input class="progress-number" type="number" min="0" max="100" value="35" inputmode="numeric" aria-label="英语进度百分比" /><span>%</span></label>
+                <input class="progress-range" type="range" min="0" max="100" value="35" aria-label="拖动调整英语进度" />
+              </div>
+            </article>
+            <article class="subject-card" data-subject="math">
+              <div class="subject-top"><span class="subject-icon amber">数</span><span class="status-tag warning">做题不足</span></div>
+              <h3>数学二</h3><p>高数听完一轮，线代基础还差 3 章</p>
+              <div class="progress-control">
+                <label class="progress-value"><input class="progress-number" type="number" min="0" max="100" value="30" inputmode="numeric" aria-label="数学进度百分比" /><span>%</span></label>
+                <input class="progress-range" type="range" min="0" max="100" value="30" aria-label="拖动调整数学进度" />
+              </div>
+            </article>
+            <article class="subject-card" data-subject="cs408">
+              <div class="subject-top"><span class="subject-icon coral">408</span><span class="status-tag warning">两科待补</span></div>
+              <h3>计算机 408</h3><p>计网未开始，操作系统进行到第 3 章</p>
+              <div class="progress-control">
+                <label class="progress-value"><input class="progress-number" type="number" min="0" max="100" value="55" inputmode="numeric" aria-label="408进度百分比" /><span>%</span></label>
+                <input class="progress-range" type="range" min="0" max="100" value="55" aria-label="拖动调整408进度" />
+              </div>
+            </article>
+          </div>
+
+          <div class="overview-lower">
+            <article class="panel strategy-panel">
+              <div class="section-heading compact">
+                <div><span class="eyebrow">114-DAY ROUTE</span><h2>四段式推进</h2></div>
+                <span class="soft-pill">避免平均用力</span>
+              </div>
+              <div class="phase-list">
+                <div class="phase-item current"><span>01</span><div><strong>基础收口</strong><small>补线代、计网、操作系统；政治启动</small></div></div>
+                <div class="phase-item"><span>02</span><div><strong>强化刷题</strong><small>从“听懂”切换到“独立做出”</small></div></div>
+                <div class="phase-item"><span>03</span><div><strong>真题整合</strong><small>按套计时，建立错题回炉机制</small></div></div>
+                <div class="phase-item"><span>04</span><div><strong>冲刺保温</strong><small>查缺补漏，稳定节奏和状态</small></div></div>
+              </div>
+            </article>
+            <article class="panel today-summary">
+              <div class="section-heading compact"><div><span class="eyebrow">TODAY</span><h2>今天完成得怎样？</h2></div></div>
+              <div class="summary-number"><strong id="today-completion">0</strong><span>%</span></div>
+              <p id="today-plan-summary">今天还没有录入计划。</p>
+              <div class="summary-track"><i id="today-completion-bar"></i></div>
+              <a class="primary-button full" href="#plans">安排今天</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="review" aria-labelledby="review-title">
+          <div class="page-heading">
+            <div><span class="eyebrow">DAILY REVIEW</span><h1 id="review-title">今日复盘</h1><p>不用写得漂亮，只写事实：学了什么、卡在哪里、明天先做什么。</p></div>
+            <label class="date-field compact-field"><span>复盘日期</span><input type="date" id="review-date" /></label>
+          </div>
+          <div class="review-layout">
+            <form class="panel review-editor" id="review-form">
+              <label class="field grow"><span>今天学了什么？</span><textarea id="review-content" rows="12" maxlength="5000" placeholder="例如：线代看完第 4 章并做了 25 道题，错 7 道；操作系统推进到进程调度……"></textarea></label>
+              <div class="review-meta-grid">
+                <label class="field"><span>有效学习时长</span><div class="input-suffix"><input id="review-hours" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="0" /><em>小时</em></div></label>
+                <label class="field"><span>今日状态</span><select id="review-mood"><option value="平稳">平稳</option><option value="高效">高效</option><option value="疲惫">疲惫</option><option value="焦虑">焦虑</option><option value="低落">低落</option></select></label>
+              </div>
+              <div class="form-actions"><span class="draft-status" id="draft-status">输入会暂存在本机</span><button class="primary-button" type="submit">保存今日复盘</button></div>
+            </form>
+            <aside class="review-prompts">
+              <article class="prompt-card lime"><span>01 · 事实</span><strong>完成了什么具体动作？</strong><p>用章节、题量和正确率代替“学了数学”。</p></article>
+              <article class="prompt-card blue"><span>02 · 问题</span><strong>哪里最容易卡住？</strong><p>记录不会的知识点，也记录拖延的触发点。</p></article>
+              <article class="prompt-card peach"><span>03 · 下一步</span><strong>明天第一件事是什么？</strong><p>把动作缩小到坐下后能立刻开始。</p></article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="history" aria-labelledby="history-title">
+          <div class="page-heading history-heading">
+            <div><span class="eyebrow">REVIEW ARCHIVE</span><h1 id="history-title">复盘历史</h1><p>按日期回看自己的真实投入，寻找有效节奏。</p></div>
+            <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input id="history-search" type="search" aria-label="搜索复盘历史" placeholder="搜索日期或复盘内容" autocomplete="off" /></label>
+          </div>
+          <div class="history-stats">
+            <div><strong id="review-count">0</strong><span>累计复盘</span></div>
+            <div><strong id="review-hours-total">0</strong><span>记录小时</span></div>
+            <div><strong id="review-streak">0</strong><span>连续天数</span></div>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </section>
+
+        <section class="page" id="plans" aria-labelledby="plans-title">
+          <div class="page-heading plans-heading">
+            <div><span class="eyebrow">PLAN VS. DONE</span><h1 id="plans-title">每日计划对比</h1><p>计划写成可验收的动作。完成就打勾，未完成会明确标红。</p></div>
+            <label class="date-field compact-field"><span>查看日期</span><input type="date" id="plan-date" /></label>
+          </div>
+          <div class="plan-dashboard">
+            <article class="plan-score-card"><span>当日完成率</span><div><strong id="plan-rate">0</strong><em>%</em></div><p id="plan-count-text">0 / 0 项完成</p></article>
+            <article class="plan-hours-card">
+              <div class="hours-top">
+                <div><span>已完成</span><strong><b id="completed-hours">0</b>h</strong></div>
+                <div><span>已计划</span><strong><b id="planned-hours">0</b>h</strong></div>
+                <div><span>每日目标</span><strong><b id="target-hours">9</b>h</strong></div>
+              </div>
+              <div class="hours-track"><i id="hours-completed-bar"></i><b id="hours-planned-bar"></b></div>
+              <p id="hours-hint">先录入今天最重要的 3 件事。</p>
+            </article>
+          </div>
+          <div class="plans-layout">
+            <form class="panel plan-form" id="plan-form">
+              <div class="section-heading compact"><div><span class="eyebrow">ADD A TASK</span><h2>新增计划</h2></div></div>
+              <label class="field"><span>科目</span><select id="plan-subject"><option value="数学">数学</option><option value="408">408</option><option value="英语">英语</option><option value="政治">政治</option><option value="其他">其他</option></select></label>
+              <label class="field"><span>具体任务</span><textarea id="plan-text" rows="4" maxlength="300" placeholder="例如：完成线代第 4 章例题与 20 道基础题" required></textarea></label>
+              <label class="field"><span>预计用时</span><div class="input-suffix"><input id="plan-hours" type="number" min="0.5" max="12" step="0.5" inputmode="decimal" value="2" required /><em>小时</em></div></label>
+              <button class="primary-button full" type="submit">加入当日计划</button>
+            </form>
+            <div class="panel task-panel">
+              <div class="task-panel-head"><div><span class="eyebrow">TASKS</span><h2 id="task-list-date">今天的计划</h2></div><span class="legend"><i></i> 未完成</span></div>
+              <div class="task-list" id="task-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="weekly" aria-labelledby="weekly-title">
+          <div class="page-heading weekly-heading">
+            <div><span class="eyebrow">WEEKLY CALIBRATION</span><h1 id="weekly-title">每周复盘与校准</h1><p>每周一次，不评判自己，只判断方法是否有效、下周是否需要调整。</p></div>
+            <div class="week-switcher"><button type="button" class="icon-button" id="previous-week" aria-label="上一周">←</button><label class="date-field compact-field"><span>本周起始</span><input type="date" id="week-start" /></label><button type="button" class="icon-button" id="next-week" aria-label="下一周">→</button></div>
+          </div>
+          <div class="weekly-summary">
+            <div><span>本周计划完成率</span><strong><b id="weekly-plan-rate">0</b>%</strong></div>
+            <div><span>完成任务</span><strong><b id="weekly-done-count">0</b> / <b id="weekly-total-count">0</b></strong></div>
+            <div><span>已完成学习量</span><strong><b id="weekly-hours">0</b>h</strong></div>
+          </div>
+          <form class="weekly-form" id="weekly-form">
+            <article class="panel weekly-card full-width"><div class="question-number">01</div><label class="field grow"><span>本周最重要的成果是什么？</span><textarea id="week-achievements" rows="4" maxlength="2000" placeholder="写 3—5 条可验证的成果：完成章节、题量、正确率、背诵轮次……"></textarea></label></article>
+            <article class="panel weekly-card"><div class="question-number">02</div><label class="field grow"><span>四科分别推进到了哪里？</span><textarea id="week-subjects" rows="7" maxlength="2000" placeholder="数学：&#10;408：&#10;英语：&#10;政治："></textarea></label></article>
+            <article class="panel weekly-card"><div class="question-number">03</div><label class="field grow"><span>哪些计划没完成？为什么？</span><textarea id="week-unfinished" rows="7" maxlength="2000" placeholder="区分：计划过量 / 知识卡点 / 状态问题 / 环境干扰"></textarea></label></article>
+            <article class="panel weekly-card"><div class="question-number">04</div><label class="field grow"><span>当前最大的薄弱点是什么？</span><textarea id="week-weakness" rows="6" maxlength="1500" placeholder="只选 1—2 个真正影响得分的薄弱点"></textarea></label></article>
+            <article class="panel weekly-card"><div class="question-number">05</div><label class="field grow"><span>下周三个最高优先级</span><textarea id="week-priorities" rows="6" maxlength="1500" placeholder="1.&#10;2.&#10;3."></textarea></label></article>
+            <article class="panel weekly-card"><div class="question-number">06</div><label class="field grow"><span>下周时间如何分配？</span><textarea id="week-allocation" rows="6" maxlength="1500" placeholder="例如：数学 3h / 408 3h / 英语 1.5h / 政治 1.5h"></textarea></label></article>
+            <article class="panel weekly-card"><div class="question-number">07</div><label class="field grow"><span>需要调整总计划吗？</span><textarea id="week-adjustment" rows="6" maxlength="1500" placeholder="哪些安排继续、停止或缩减？"></textarea></label></article>
+            <article class="panel weekly-card full-width final-check"><div class="question-number">08</div><div class="final-check-content"><label class="field"><span>本周焦虑程度</span><select id="week-anxiety"><option value="1">1 · 很平稳</option><option value="2">2 · 偶尔担心</option><option value="3" selected>3 · 有压力但可行动</option><option value="4">4 · 经常影响学习</option><option value="5">5 · 已明显失控</option></select></label><label class="field grow"><span>下周用什么具体行动降低焦虑？</span><textarea id="week-coping" rows="3" maxlength="1000" placeholder="例如：每天只看当日清单；晚间 10 分钟复盘后停止想进度"></textarea></label></div></article>
+            <div class="weekly-actions"><span id="weekly-save-status">每周保存一份，可通过上方日期切换查看</span><button class="primary-button" type="submit">保存本周复盘</button></div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site-footer"><p>把注意力放回今天。数据只保存在当前浏览器，建议定期导出备份。</p><button class="text-button" id="export-data" type="button">导出全部数据</button></footer>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" id="settings-form">
+        <div class="dialog-head"><div><span class="eyebrow">SETTINGS</span><h2 id="settings-title">备考参数</h2></div><button class="icon-button" type="button" id="close-settings" aria-label="关闭">×</button></div>
+        <label class="field"><span>目标考试日</span><input type="date" id="exam-date-input" required /></label>
+        <label class="field"><span>每日可用学习时间</span><div class="input-suffix"><input type="number" id="daily-hours-input" min="1" max="18" step="0.5" required /><em>小时</em></div></label>
+        <div class="dialog-note">设置和全部学习数据都会保存在当前浏览器中。</div>
+        <button class="primary-button full" value="save" type="submit">保存设置</button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
