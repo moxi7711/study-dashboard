@@ -26,7 +26,7 @@
           <a class="nav-link" href="#plans" data-route="plans">每日计划</a>
           <a class="nav-link" href="#weekly" data-route="weekly">周复盘</a>
         </nav>
-        <span class="storage-note" title="清理浏览器数据会删除记录"><i aria-hidden="true"></i> 数据仅存在本机</span>
+        <span class="storage-note" title="使用同一浏览器和同一网址再次打开仍会保留；清理网站数据会删除记录"><i aria-hidden="true"></i> 已自动保存 · 本机</span>
       </header>
 
       <main>
@@ -42,6 +42,11 @@
                 <div class="phase-badge"><span>当前阶段</span><strong id="phase-name">基础收口期</strong></div>
               </div>
               <p class="hero-message" id="hero-message">时间紧，但还来得及。先把缺口变成今天能完成的一小步。</p>
+              <div class="countdown-metrics" aria-label="备考倒计时详情">
+                <div><strong id="countdown-weeks">16</strong><span>整周</span></div>
+                <div><strong id="countdown-extra-days">2</strong><span>额外天数</span></div>
+                <div><strong id="countdown-study-hours">1026</strong><span>可投入小时</span></div>
+              </div>
               <div class="hero-meta">
                 <span>目标考试日 <strong id="exam-date-label">2026.12.19</strong></span>
                 <span>每日可用 <strong id="daily-hours-label">9 小时</strong></span>
@@ -49,13 +54,19 @@
               </div>
             </article>
 
-            <aside class="today-focus-card">
-              <div class="section-heading compact">
-                <div><span class="eyebrow">TODAY'S FOCUS</span><h2>先补最短板</h2></div>
-                <span class="focus-index">01</span>
-              </div>
-              <p>线代剩余章节 + 操作系统第三章</p>
-              <div class="focus-footer"><span>今天的行动原则</span><strong>每学完一节，立刻用题目验收</strong></div>
+            <aside class="hero-side">
+              <article class="today-focus-card">
+                <div class="section-heading compact">
+                  <div><span class="eyebrow">TODAY'S FOCUS</span><h2>先补最短板</h2></div>
+                  <span class="focus-index">01</span>
+                </div>
+                <p>线代剩余章节 + 操作系统第三章</p>
+                <div class="focus-footer"><span>今天的行动原则</span><strong>每学完一节，立刻用题目验收</strong></div>
+              </article>
+              <article class="daily-message-card">
+                <div class="daily-message-top"><span class="eyebrow">DAILY NOTE · <b id="daily-message-date"></b></span><button class="text-button" id="next-message" type="button">换一句</button></div>
+                <blockquote id="daily-message">今天不必解决所有关系，只需要保护好自己的学习节奏。</blockquote>
+              </article>
             </aside>
           </div>
 
@@ -72,6 +83,7 @@
                 <label class="progress-value"><input class="progress-number" type="number" min="0" max="100" value="0" inputmode="numeric" aria-label="政治进度百分比" /><span>%</span></label>
                 <input class="progress-range" type="range" min="0" max="100" value="0" aria-label="拖动调整政治进度" />
               </div>
+              <a class="subject-enter" href="#subject-politics">进入政治专页 <span>→</span></a>
             </article>
             <article class="subject-card" data-subject="english">
               <div class="subject-top"><span class="subject-icon sky">英</span><span class="status-tag steady">持续积累</span></div>
@@ -80,6 +92,7 @@
                 <label class="progress-value"><input class="progress-number" type="number" min="0" max="100" value="35" inputmode="numeric" aria-label="英语进度百分比" /><span>%</span></label>
                 <input class="progress-range" type="range" min="0" max="100" value="35" aria-label="拖动调整英语进度" />
               </div>
+              <a class="subject-enter" href="#subject-english">进入英语专页 <span>→</span></a>
             </article>
             <article class="subject-card" data-subject="math">
               <div class="subject-top"><span class="subject-icon amber">数</span><span class="status-tag warning">做题不足</span></div>
@@ -88,6 +101,7 @@
                 <label class="progress-value"><input class="progress-number" type="number" min="0" max="100" value="30" inputmode="numeric" aria-label="数学进度百分比" /><span>%</span></label>
                 <input class="progress-range" type="range" min="0" max="100" value="30" aria-label="拖动调整数学进度" />
               </div>
+              <a class="subject-enter" href="#subject-math">进入数学专页 <span>→</span></a>
             </article>
             <article class="subject-card" data-subject="cs408">
               <div class="subject-top"><span class="subject-icon coral">408</span><span class="status-tag warning">两科待补</span></div>
@@ -96,6 +110,7 @@
                 <label class="progress-value"><input class="progress-number" type="number" min="0" max="100" value="55" inputmode="numeric" aria-label="408进度百分比" /><span>%</span></label>
                 <input class="progress-range" type="range" min="0" max="100" value="55" aria-label="拖动调整408进度" />
               </div>
+              <a class="subject-enter" href="#subject-cs408">进入 408 专页 <span>→</span></a>
             </article>
           </div>
 
@@ -120,6 +135,163 @@
               <a class="primary-button full" href="#plans">安排今天</a>
             </article>
           </div>
+        </section>
+
+        <section class="page subject-page" id="subject-politics" aria-labelledby="politics-title">
+          <a class="back-link" href="#overview">← 返回总览</a>
+          <div class="subject-page-hero politics-theme">
+            <div>
+              <span class="eyebrow">POLITICS</span>
+              <h1 id="politics-title">政治专页</h1>
+              <p>现在最重要的不是一次学很多，而是从今天起每天出现。基础与选择题同步推进，后期背诵才不会失控。</p>
+              <div class="subject-hero-actions"><a class="primary-button" href="#plans">加入今日计划</a><span>建议起步：每天 60—90 分钟</span></div>
+            </div>
+            <label class="detail-progress-editor" data-detail-subject="politics"><span>总进度</span><div><input class="subject-detail-progress" type="number" min="0" max="100" inputmode="numeric" aria-label="政治总进度" /><b>%</b></div><small>与首页同步</small></label>
+          </div>
+          <div class="simple-subject-grid">
+            <article class="panel subject-map-panel">
+              <div class="section-heading compact"><div><span class="eyebrow">KNOWLEDGE MAP</span><h2>复习板块</h2></div></div>
+              <div class="learning-map politics-map">
+                <div class="learning-node active"><span>01</span><strong>马克思主义基本原理</strong><small>理解逻辑，配合选择题</small></div>
+                <div class="learning-node"><span>02</span><strong>毛泽东思想和中国特色社会主义理论体系</strong><small>时间线与核心表述</small></div>
+                <div class="learning-node"><span>03</span><strong>中国近现代史纲要</strong><small>事件、背景与意义</small></div>
+                <div class="learning-node"><span>04</span><strong>思想道德与法治</strong><small>概念辨析和材料对应</small></div>
+                <div class="learning-node"><span>05</span><strong>形势与政策</strong><small>后期集中整理</small></div>
+              </div>
+            </article>
+            <aside class="panel subject-action-panel">
+              <span class="eyebrow">NEXT MOVE</span><h2>本阶段只做三件事</h2>
+              <ol><li><b>每天出现</b><span>固定一个 60—90 分钟时段</span></li><li><b>章节闭环</b><span>听完当天做对应选择题</span></li><li><b>只记错因</b><span>不再抄大段漂亮笔记</span></li></ol>
+              <p>政治现在是“启动问题”，不是“能力问题”。先连续学习 7 天，再讨论速度。</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page subject-page" id="subject-english" aria-labelledby="english-title">
+          <a class="back-link" href="#overview">← 返回总览</a>
+          <div class="subject-page-hero english-theme">
+            <div>
+              <span class="eyebrow">ENGLISH</span>
+              <h1 id="english-title">英语专页</h1>
+              <p>单词已经有两轮以上基础，下一步要让词汇进入真题语境。每天保持阅读，不靠“背过几遍”判断掌握。</p>
+              <div class="subject-hero-actions"><a class="primary-button" href="#plans">加入今日计划</a><span>建议：单词保温 + 真题阅读主线</span></div>
+            </div>
+            <label class="detail-progress-editor" data-detail-subject="english"><span>总进度</span><div><input class="subject-detail-progress" type="number" min="0" max="100" inputmode="numeric" aria-label="英语总进度" /><b>%</b></div><small>与首页同步</small></label>
+          </div>
+          <div class="simple-subject-grid">
+            <article class="panel subject-map-panel">
+              <div class="section-heading compact"><div><span class="eyebrow">SKILL MAP</span><h2>能力结构</h2></div></div>
+              <div class="learning-map english-map">
+                <div class="learning-node done"><span>01</span><strong>核心词汇</strong><small>已过 2+ 轮，持续保温</small></div>
+                <div class="learning-node active"><span>02</span><strong>阅读理解</strong><small>逐句定位，复盘错因</small></div>
+                <div class="learning-node"><span>03</span><strong>新题型</strong><small>掌握结构与衔接线索</small></div>
+                <div class="learning-node"><span>04</span><strong>翻译</strong><small>拆长难句，保证主干</small></div>
+                <div class="learning-node"><span>05</span><strong>写作</strong><small>后期建立个人表达库</small></div>
+              </div>
+            </article>
+            <aside class="panel subject-action-panel">
+              <span class="eyebrow">DAILY LOOP</span><h2>每日最小闭环</h2>
+              <ol><li><b>20 分钟</b><span>复习旧词，不追求一轮数量</span></li><li><b>60 分钟</b><span>做并精读 1—2 篇真题阅读</span></li><li><b>15 分钟</b><span>回看错题定位与生词</span></li></ol>
+              <p>阅读错题要分清：词不认识、句子没拆开，还是定位和逻辑判断错误。</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page subject-page" id="subject-math" aria-labelledby="math-title">
+          <a class="back-link" href="#overview">← 返回总览</a>
+          <div class="subject-page-hero math-theme">
+            <div>
+              <span class="eyebrow">MATHEMATICS II</span>
+              <h1 id="math-title">数学二专页</h1>
+              <p>高数听完一轮但做题不足，线代还差 3 章。当前目标不是重听得更完整，而是尽快建立独立解题能力。</p>
+              <div class="subject-hero-actions"><a class="primary-button" href="#plans">加入今日计划</a><span>建议主线：线代收口 + 高数同步刷题</span></div>
+            </div>
+            <label class="detail-progress-editor" data-detail-subject="math"><span>总进度</span><div><input class="subject-detail-progress" type="number" min="0" max="100" inputmode="numeric" aria-label="数学总进度" /><b>%</b></div><small>与首页同步</small></label>
+          </div>
+          <div class="simple-subject-grid">
+            <article class="panel subject-map-panel">
+              <div class="section-heading compact"><div><span class="eyebrow">CHAPTER MAP</span><h2>知识主线</h2></div></div>
+              <div class="learning-map math-map">
+                <div class="learning-node active"><span>高数 01</span><strong>极限、连续与导数</strong><small>基础题先做到稳定</small></div>
+                <div class="learning-node"><span>高数 02</span><strong>一元积分学</strong><small>方法选择与计算准确</small></div>
+                <div class="learning-node"><span>高数 03</span><strong>多元微分与积分</strong><small>几何意义和计算路线</small></div>
+                <div class="learning-node"><span>高数 04</span><strong>微分方程</strong><small>识别类型，熟练套用</small></div>
+                <div class="learning-node active"><span>线代</span><strong>行列式、矩阵、向量与方程组</strong><small>剩余 3 章尽快收口</small></div>
+                <div class="learning-node"><span>线代</span><strong>特征值与二次型</strong><small>结构理解 + 标准题型</small></div>
+              </div>
+            </article>
+            <aside class="panel subject-action-panel">
+              <span class="eyebrow">RULE OF PRACTICE</span><h2>把“听懂”变成“做出”</h2>
+              <ol><li><b>课后立刻</b><span>完成一组对应基础题</span></li><li><b>错题分类</b><span>概念、方法、计算、粗心</span></li><li><b>隔日回炉</b><span>不看答案重新做一次</span></li></ol>
+              <p>如果一道题看答案会、合上答案不会，它仍然属于“不会”。</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page subject-page cs408-page" id="subject-cs408" aria-labelledby="cs408-title">
+          <a class="back-link" href="#overview">← 返回总览</a>
+          <div class="subject-page-hero cs408-theme">
+            <div>
+              <span class="eyebrow">COMPUTER SCIENCE 408</span>
+              <h1 id="cs408-title">408 专属学习台</h1>
+              <p>用章节状态看清缺口，用知识树建立全局结构，用速查卡在做题时快速回忆核心公式与概念。</p>
+              <div class="subject-hero-actions"><a class="primary-button" href="#plans">加入今日计划</a><span>当前优先：操作系统收口 → 计算机网络启动</span></div>
+            </div>
+            <label class="detail-progress-editor" data-detail-subject="cs408"><span>总进度</span><div><input class="subject-detail-progress" type="number" min="0" max="100" inputmode="numeric" aria-label="408总进度" /><b>%</b></div><small>与首页同步</small></label>
+          </div>
+
+          <nav class="subject-local-nav" aria-label="408 页面目录">
+            <button type="button" data-scroll-target="cs408-board">进度看板</button>
+            <button type="button" data-scroll-target="cs408-map">知识树</button>
+            <button type="button" data-scroll-target="cs408-chapters">章节目录</button>
+            <button type="button" data-scroll-target="cs408-quickref">公式 / 概念速查</button>
+          </nav>
+
+          <section class="cs408-section" id="cs408-board">
+            <div class="section-heading">
+              <div><span class="eyebrow">PROGRESS BOARD</span><h2>四科进度看板</h2></div>
+              <p>章节状态有三档：未开始、基础完成（50%）、已刷题（100%）</p>
+            </div>
+            <div class="cs408-module-grid" id="cs408-module-grid"></div>
+          </section>
+
+          <section class="panel knowledge-tree-panel cs408-section" id="cs408-map">
+            <div class="section-heading compact"><div><span class="eyebrow">KNOWLEDGE TREE</span><h2>408 知识树</h2></div><span class="soft-pill">点击分支查看章节</span></div>
+            <div class="knowledge-tree">
+              <div class="tree-center"><span>统考</span><strong>408</strong><small>数据 · 硬件 · 系统 · 网络</small></div>
+              <div class="tree-branches">
+                <button class="tree-branch ds" type="button" data-scroll-target="chapter-ds"><span>01</span><strong>数据结构</strong><small>组织数据与算法效率</small></button>
+                <button class="tree-branch co" type="button" data-scroll-target="chapter-co"><span>02</span><strong>计算机组成原理</strong><small>数据如何被机器执行</small></button>
+                <button class="tree-branch os" type="button" data-scroll-target="chapter-os"><span>03</span><strong>操作系统</strong><small>资源如何被抽象与调度</small></button>
+                <button class="tree-branch cn" type="button" data-scroll-target="chapter-cn"><span>04</span><strong>计算机网络</strong><small>信息如何跨层传输</small></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="cs408-section" id="cs408-chapters">
+            <div class="section-heading"><div><span class="eyebrow">CHAPTER DIRECTORY</span><h2>章节目录</h2></div><p>每学完一个阶段就更新状态，自动保存在本机</p></div>
+            <div class="chapter-groups" id="cs408-chapter-groups"></div>
+          </section>
+
+          <section class="cs408-section" id="cs408-quickref">
+            <div class="section-heading quickref-heading"><div><span class="eyebrow">QUICK REFERENCE</span><h2>重点公式 / 概念速查</h2></div><label class="search-field quickref-search"><span class="search-icon" aria-hidden="true"></span><input id="quickref-search" type="search" aria-label="搜索408公式和概念" placeholder="搜索：Cache、分页、时延……" /></label></div>
+            <div class="quickref-filters" role="group" aria-label="按科目筛选"><button class="active" type="button" data-concept-filter="all">全部</button><button type="button" data-concept-filter="ds">数据结构</button><button type="button" data-concept-filter="co">组成原理</button><button type="button" data-concept-filter="os">操作系统</button><button type="button" data-concept-filter="cn">计算机网络</button></div>
+            <div class="quickref-grid" id="quickref-grid">
+              <article class="quick-card" data-concept-module="ds"><span>数据结构 · 树</span><h3>完全二叉树下标</h3><code>left = 2i · right = 2i + 1 · parent = ⌊i/2⌋</code><p>适用于从 1 开始编号。判断孩子是否存在时要同时检查结点总数。</p></article>
+              <article class="quick-card" data-concept-module="ds"><span>数据结构 · 图</span><h3>遍历时间复杂度</h3><code>邻接表 O(V + E) · 邻接矩阵 O(V²)</code><p>BFS 与 DFS 的差别主要在访问次序和辅助结构，不在这一复杂度结论。</p></article>
+              <article class="quick-card" data-concept-module="ds"><span>数据结构 · 查找</span><h3>散列表装填因子</h3><code>α = 表中记录数 n / 散列表长度 m</code><p>α 越大，冲突通常越多；开放定址法要求装填因子小于 1。</p></article>
+              <article class="quick-card" data-concept-module="co"><span>组成原理 · 性能</span><h3>CPU 执行时间</h3><code>CPU time = 指令数 × CPI / 时钟频率</code><p>比较优化方案时先确认改变的是指令数、CPI，还是主频。</p></article>
+              <article class="quick-card" data-concept-module="co"><span>组成原理 · Cache</span><h3>平均访存时间</h3><code>AMAT = 命中时间 + 缺失率 × 缺失代价</code><p>缺失代价的口径要看题目是否已包含再次访问 Cache 的时间。</p></article>
+              <article class="quick-card" data-concept-module="co"><span>组成原理 · 地址映射</span><h3>地址字段位数</h3><code>块内地址 = log₂(块大小) · 组号 = log₂(组数)</code><p>主存地址剩余高位为标记；先统一按字节还是按字编址。</p></article>
+              <article class="quick-card" data-concept-module="os"><span>操作系统 · 分页</span><h3>逻辑地址拆分</h3><code>页号 = ⌊逻辑地址 / 页面大小⌋ · 页内偏移 = 取余</code><p>页面大小为 2 的整数次幂时，低位直接是页内偏移。</p></article>
+              <article class="quick-card" data-concept-module="os"><span>操作系统 · 同步</span><h3>信号量 P / V</h3><code>P：申请资源并可能阻塞 · V：释放资源并可能唤醒</code><p>先写清同步关系和互斥资源，再决定信号量初值与操作顺序。</p></article>
+              <article class="quick-card" data-concept-module="os"><span>操作系统 · 死锁</span><h3>四个必要条件</h3><code>互斥 · 请求并保持 · 不剥夺 · 循环等待</code><p>破坏任意一个必要条件即可从机制上预防死锁。</p></article>
+              <article class="quick-card" data-concept-module="cn"><span>计算机网络 · 时延</span><h3>发送与传播时延</h3><code>发送时延 = L / R · 传播时延 = d / v</code><p>前者取决于数据量和链路速率，后者取决于距离和传播速度。</p></article>
+              <article class="quick-card" data-concept-module="cn"><span>计算机网络 · 信道容量</span><h3>奈氏与香农</h3><code>2W log₂V · W log₂(1 + S/N)</code><p>奈氏面向理想低通信道与码元状态数，香农考虑信噪比。</p></article>
+              <article class="quick-card" data-concept-module="cn"><span>计算机网络 · 子网</span><h3>IPv4 主机数量</h3><code>传统题型：可用主机数 = 2ʰ − 2</code><p>h 为主机号位数；网络地址和广播地址通常不可分配给主机。</p></article>
+            </div>
+            <div class="no-quickref-results" id="no-quickref-results" hidden>没有匹配内容，换个关键词试试。</div>
+          </section>
         </section>
 
         <section class="page" id="review" aria-labelledby="review-title">
@@ -213,7 +385,7 @@
         </section>
       </main>
 
-      <footer class="site-footer"><p>把注意力放回今天。数据只保存在当前浏览器，建议定期导出备份。</p><button class="text-button" id="export-data" type="button">导出全部数据</button></footer>
+      <footer class="site-footer"><p>把注意力放回今天。数据只保存在当前浏览器，建议定期导出备份。</p><div class="footer-actions"><button class="text-button" id="import-data" type="button">导入备份</button><button class="text-button" id="export-data" type="button">导出全部数据</button><input id="import-file" type="file" accept="application/json,.json" hidden /></div></footer>
     </div>
 
     <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
@@ -221,7 +393,7 @@
         <div class="dialog-head"><div><span class="eyebrow">SETTINGS</span><h2 id="settings-title">备考参数</h2></div><button class="icon-button" type="button" id="close-settings" aria-label="关闭">×</button></div>
         <label class="field"><span>目标考试日</span><input type="date" id="exam-date-input" required /></label>
         <label class="field"><span>每日可用学习时间</span><div class="input-suffix"><input type="number" id="daily-hours-input" min="1" max="18" step="0.5" required /><em>小时</em></div></label>
-        <div class="dialog-note">设置和全部学习数据都会保存在当前浏览器中。</div>
+        <div class="dialog-note">设置和全部学习数据都会自动保存在当前浏览器中。正常关闭网页或电脑不会丢失；请继续使用同一网址打开。清理网站数据、使用隐私模式、换浏览器、网址或设备时不会自动迁移。</div>
         <button class="primary-button full" value="save" type="submit">保存设置</button>
       </form>
     </dialog>

@@ -1,15 +1,86 @@
 "use strict";
 
 const STORAGE_KEY = "kaoyan22408:v1";
-const ROUTES = ["overview", "review", "history", "plans", "weekly"];
+const SUBJECT_ROUTES = ["subject-politics", "subject-english", "subject-math", "subject-cs408"];
+const ROUTES = ["overview", ...SUBJECT_ROUTES, "review", "history", "plans", "weekly"];
 const DEFAULT_PROGRESS = { politics: 0, english: 35, math: 30, cs408: 55 };
+const CHAPTER_STATUS_VALUES = ["not-started", "foundation", "practiced"];
+const CHAPTER_STATUS_LABELS = { "not-started": "未开始", foundation: "基础完成", practiced: "已刷题" };
+
+const CS408_MODULES = [
+  {
+    key: "ds",
+    title: "数据结构",
+    note: "基础已学，下一步补综合题与算法题",
+    chapters: [
+      ["ds-intro", "绪论与复杂度"], ["ds-linear", "线性表"], ["ds-stack", "栈、队列与数组"], ["ds-tree", "树与二叉树"],
+      ["ds-graph", "图"], ["ds-search", "查找"], ["ds-sort", "排序"],
+    ],
+  },
+  {
+    key: "co",
+    title: "计算机组成原理",
+    note: "基础已学，重点转向计算与综合分析",
+    chapters: [
+      ["co-intro", "计算机系统概述"], ["co-data", "数据表示和运算"], ["co-memory", "存储系统"], ["co-instruction", "指令系统"],
+      ["co-cpu", "中央处理器"], ["co-bus", "总线"], ["co-io", "输入输出系统"],
+    ],
+  },
+  {
+    key: "os",
+    title: "操作系统",
+    note: "进行到第 3 章，先完成剩余章节",
+    chapters: [
+      ["os-intro", "计算机系统概述"], ["os-process", "进程与线程"], ["os-memory", "内存管理"], ["os-file", "文件管理"], ["os-io", "输入输出管理"],
+    ],
+  },
+  {
+    key: "cn",
+    title: "计算机网络",
+    note: "尚未开始，是当前最需要启动的模块",
+    chapters: [
+      ["cn-intro", "网络体系结构"], ["cn-physical", "物理层"], ["cn-link", "数据链路层"], ["cn-network", "网络层"],
+      ["cn-transport", "传输层"], ["cn-application", "应用层"],
+    ],
+  },
+];
+
+const DAILY_MESSAGES = [
+  "今天不必解决所有关系，只需要保护好自己的学习节奏。",
+  "别人的情绪不是你的备考任务，把注意力还给手边这一题。",
+  "焦虑是在提醒你重视目标，但今天真正有用的是完成下一小步。",
+  "不需要状态完美才开始，开始十分钟，状态往往会跟上来。",
+  "把烦恼写下来，给它十分钟，然后把今天的九小时一块块拿回来。",
+  "慢一点没有关系，只要今天留下了可以验证的进度。",
+  "你不是在和身边的人比赛，你是在积累自己的确定性。",
+  "听懂只是起点，亲手做出一道题才是今天真正的进度。",
+  "情绪很吵的时候，就把目标缩小：坐下，翻开，完成第一题。",
+  "今天的努力不需要壮观，只需要在晚上能够被诚实地记录。",
+  "允许自己烦，但别让烦恼替你安排全天。给学习留一块不被打扰的地方。",
+  "不是每一天都高效，稳定回到计划本身就是一种能力。",
+  "把暂时不会的题标出来，而不是把它解释成自己不行。",
+  "真正让人安心的不是反复计算剩余时间，而是完成眼前的闭环。",
+];
+
+function createDefault408Status() {
+  const status = {};
+  CS408_MODULES.forEach((module) => {
+    module.chapters.forEach(([id], index) => {
+      if (module.key === "ds" || module.key === "co") status[id] = "foundation";
+      else if (module.key === "os" && index < 3) status[id] = "foundation";
+      else status[id] = "not-started";
+    });
+  });
+  return status;
+}
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
 function createDefaultState() {
   return {
-    version: 1,
+    version: 2,
+    campaignStart: "2026-08-27",
     examDate: "2026-12-19",
     dailyHours: 9,
     progress: { ...DEFAULT_PROGRESS },
@@ -18,6 +89,7 @@ function createDefaultState() {
     weeklyReviews: {},
     reviewDrafts: {},
     weeklyDrafts: {},
+    subjectDetails: { cs408: { chapterStatus: createDefault408Status() } },
   };
 }
 
@@ -36,11 +108,19 @@ function normalizeState(raw) {
   const plans = Array.isArray(raw.plans)
     ? raw.plans.filter((item) => item && isValidDateKey(item.date) && typeof item.text === "string")
     : [];
+  const chapterStatus = createDefault408Status();
+  const incomingChapterStatus = raw.subjectDetails?.cs408?.chapterStatus;
+  if (incomingChapterStatus && typeof incomingChapterStatus === "object") {
+    Object.keys(chapterStatus).forEach((chapterId) => {
+      if (CHAPTER_STATUS_VALUES.includes(incomingChapterStatus[chapterId])) chapterStatus[chapterId] = incomingChapterStatus[chapterId];
+    });
+  }
 
   return {
     ...base,
     ...raw,
-    version: 1,
+    version: 2,
+    campaignStart: isValidDateKey(raw.campaignStart) ? raw.campaignStart : base.campaignStart,
     examDate: isValidDateKey(raw.examDate) ? raw.examDate : base.examDate,
     dailyHours: clampNumber(raw.dailyHours, 1, 18, base.dailyHours),
     progress,
@@ -49,6 +129,7 @@ function normalizeState(raw) {
     weeklyReviews: raw.weeklyReviews && typeof raw.weeklyReviews === "object" ? raw.weeklyReviews : {},
     reviewDrafts: raw.reviewDrafts && typeof raw.reviewDrafts === "object" ? raw.reviewDrafts : {},
     weeklyDrafts: raw.weeklyDrafts && typeof raw.weeklyDrafts === "object" ? raw.weeklyDrafts : {},
+    subjectDetails: { cs408: { chapterStatus } },
   };
 }
 
@@ -71,6 +152,7 @@ let activeReviewDate = "";
 let activeWeekStart = "";
 let reviewDirty = false;
 let weeklyDirty = false;
+let dailyMessageOffset = 0;
 
 function clampNumber(value, min, max, fallback = min) {
   const number = Number(value);
@@ -157,8 +239,9 @@ function activateRoute() {
   const requested = window.location.hash.slice(1);
   const route = ROUTES.includes(requested) ? requested : "overview";
   $$(".page").forEach((page) => page.classList.toggle("active", page.id === route));
+  const navRoute = SUBJECT_ROUTES.includes(route) ? "overview" : route;
   $$(".nav-link").forEach((link) => {
-    const active = link.dataset.route === route;
+    const active = link.dataset.route === navRoute;
     link.classList.toggle("active", active);
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -168,6 +251,8 @@ function activateRoute() {
   if (route === "history") renderHistory();
   if (route === "plans") renderPlans();
   if (route === "weekly") loadWeeklyReview($("#week-start").value || getWeekStart());
+  if (SUBJECT_ROUTES.includes(route)) syncProgressControls();
+  if (route === "subject-cs408") render408Board();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -176,6 +261,9 @@ function updateOverview() {
   const exam = parseDateKey(state.examDate);
   const days = Math.max(0, Math.ceil((exam - today) / 86400000));
   $("#days-left").textContent = String(days);
+  $("#countdown-weeks").textContent = String(Math.floor(days / 7));
+  $("#countdown-extra-days").textContent = String(days % 7);
+  $("#countdown-study-hours").textContent = String(roundOne(days * state.dailyHours));
   $("#exam-date-label").textContent = formatShortDate(state.examDate);
   $("#daily-hours-label").textContent = `${state.dailyHours} 小时`;
 
@@ -202,7 +290,16 @@ function updateOverview() {
   const values = Object.values(state.progress).map(Number);
   const overall = Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
   $("#overall-progress").textContent = String(overall);
+  updateDailyMessage();
   updateTodaySummary();
+}
+
+function updateDailyMessage() {
+  const today = toDateKey();
+  const dayIndex = Math.floor(parseDateKey(today).getTime() / 86400000);
+  const index = (dayIndex + dailyMessageOffset + DAILY_MESSAGES.length) % DAILY_MESSAGES.length;
+  $("#daily-message").textContent = DAILY_MESSAGES[index];
+  $("#daily-message-date").textContent = new Intl.DateTimeFormat("zh-CN", { month: "2-digit", day: "2-digit" }).format(parseDateKey(today));
 }
 
 function syncProgressControls() {
@@ -211,6 +308,10 @@ function syncProgressControls() {
     const value = clampNumber(state.progress[subject], 0, 100, 0);
     $(".progress-number", card).value = value;
     $(".progress-range", card).value = value;
+  });
+  $$(".detail-progress-editor").forEach((editor) => {
+    const subject = editor.dataset.detailSubject;
+    $(".subject-detail-progress", editor).value = clampNumber(state.progress[subject], 0, 100, 0);
   });
   updateOverview();
 }
@@ -235,6 +336,175 @@ function bindProgressControls() {
     range.addEventListener("change", () => applyValue(range.value, true));
     number.addEventListener("change", () => applyValue(number.value, true));
   });
+
+  $$(".detail-progress-editor").forEach((editor) => {
+    const subject = editor.dataset.detailSubject;
+    const input = $(".subject-detail-progress", editor);
+    input.addEventListener("change", () => {
+      const value = Math.round(clampNumber(input.value, 0, 100, state.progress[subject]));
+      state.progress[subject] = value;
+      if (saveState("总进度已同步")) syncProgressControls();
+    });
+  });
+
+  $$(".subject-card").forEach((card) => {
+    const route = `subject-${card.dataset.subject}`;
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("input, label, a, button")) return;
+      window.location.hash = route;
+    });
+  });
+
+  $("#next-message").addEventListener("click", () => {
+    dailyMessageOffset += 1;
+    updateDailyMessage();
+  });
+}
+
+function getChapterStatus(chapterId) {
+  return state.subjectDetails?.cs408?.chapterStatus?.[chapterId] || "not-started";
+}
+
+function getModuleProgress(module) {
+  const points = module.chapters.reduce((sum, [chapterId]) => {
+    const status = getChapterStatus(chapterId);
+    return sum + (status === "practiced" ? 100 : status === "foundation" ? 50 : 0);
+  }, 0);
+  return Math.round(points / module.chapters.length);
+}
+
+function render408Board() {
+  const moduleGrid = $("#cs408-module-grid");
+  const chapterGroups = $("#cs408-chapter-groups");
+  if (!moduleGrid || !chapterGroups) return;
+  moduleGrid.replaceChildren();
+  chapterGroups.replaceChildren();
+
+  CS408_MODULES.forEach((module, moduleIndex) => {
+    const progress = getModuleProgress(module);
+    const started = module.chapters.filter(([chapterId]) => getChapterStatus(chapterId) !== "not-started").length;
+    const practiced = module.chapters.filter(([chapterId]) => getChapterStatus(chapterId) === "practiced").length;
+
+    const card = document.createElement("article");
+    card.className = `cs-module-card ${module.key}`;
+    const top = document.createElement("div");
+    top.className = "cs-module-top";
+    const number = document.createElement("span");
+    number.className = "cs-module-number";
+    number.textContent = `0${moduleIndex + 1}`;
+    const percent = document.createElement("strong");
+    percent.className = "cs-module-percent";
+    percent.textContent = `${progress}%`;
+    top.append(number, percent);
+    const title = document.createElement("h3");
+    title.textContent = module.title;
+    const note = document.createElement("p");
+    note.textContent = module.note;
+    const track = document.createElement("div");
+    track.className = "module-progress-track";
+    const fill = document.createElement("i");
+    fill.style.width = `${progress}%`;
+    track.append(fill);
+    const statusRow = document.createElement("div");
+    statusRow.className = "module-status-row";
+    const startedText = document.createElement("span");
+    startedText.textContent = `已启动 ${started}/${module.chapters.length}`;
+    const practicedText = document.createElement("span");
+    practicedText.textContent = `已刷题 ${practiced}`;
+    statusRow.append(startedText, practicedText);
+    const jump = document.createElement("button");
+    jump.className = "module-jump";
+    jump.type = "button";
+    jump.textContent = "查看章节 →";
+    jump.addEventListener("click", () => $(`#chapter-${module.key}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    card.append(top, title, note, track, statusRow, jump);
+    moduleGrid.append(card);
+
+    const group = document.createElement("article");
+    group.className = "chapter-group";
+    group.id = `chapter-${module.key}`;
+    const groupHead = document.createElement("div");
+    groupHead.className = "chapter-group-head";
+    const groupTitle = document.createElement("div");
+    groupTitle.className = "chapter-group-title";
+    const badge = document.createElement("span");
+    badge.textContent = `0${moduleIndex + 1}`;
+    const heading = document.createElement("h3");
+    heading.textContent = module.title;
+    groupTitle.append(badge, heading);
+    const summary = document.createElement("span");
+    summary.textContent = `阶段完成度 ${progress}%`;
+    groupHead.append(groupTitle, summary);
+
+    const list = document.createElement("div");
+    list.className = "chapter-list";
+    module.chapters.forEach(([chapterId, chapterTitle], chapterIndex) => {
+      const row = document.createElement("div");
+      const currentStatus = getChapterStatus(chapterId);
+      row.className = "chapter-row";
+      row.dataset.status = currentStatus;
+      const rowIndex = document.createElement("span");
+      rowIndex.className = "chapter-row-index";
+      rowIndex.textContent = String(chapterIndex + 1).padStart(2, "0");
+      const rowTitle = document.createElement("strong");
+      rowTitle.textContent = chapterTitle;
+      const select = document.createElement("select");
+      select.className = "chapter-status";
+      select.setAttribute("aria-label", `${module.title}：${chapterTitle}学习状态`);
+      CHAPTER_STATUS_VALUES.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = CHAPTER_STATUS_LABELS[value];
+        option.selected = value === currentStatus;
+        select.append(option);
+      });
+      select.addEventListener("change", () => {
+        const previous = state.subjectDetails.cs408.chapterStatus[chapterId];
+        state.subjectDetails.cs408.chapterStatus[chapterId] = select.value;
+        if (!saveState("章节状态已保存")) {
+          state.subjectDetails.cs408.chapterStatus[chapterId] = previous;
+          select.value = previous;
+          return;
+        }
+        render408Board();
+      });
+      row.append(rowIndex, rowTitle, select);
+      list.append(row);
+    });
+    group.append(groupHead, list);
+    chapterGroups.append(group);
+  });
+}
+
+function filterQuickReference() {
+  const query = $("#quickref-search").value.trim().toLowerCase();
+  const activeFilter = $(".quickref-filters button.active")?.dataset.conceptFilter || "all";
+  let visible = 0;
+  $$(".quick-card").forEach((card) => {
+    const matchesModule = activeFilter === "all" || card.dataset.conceptModule === activeFilter;
+    const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+    const show = matchesModule && matchesQuery;
+    card.hidden = !show;
+    if (show) visible += 1;
+  });
+  $("#no-quickref-results").hidden = visible > 0;
+}
+
+function bind408Features() {
+  $$('[data-scroll-target]').forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = document.getElementById(button.dataset.scrollTarget);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  $("#quickref-search").addEventListener("input", filterQuickReference);
+  $$(".quickref-filters button").forEach((button) => {
+    button.addEventListener("click", () => {
+      $$(".quickref-filters button").forEach((item) => item.classList.toggle("active", item === button));
+      filterQuickReference();
+    });
+  });
+  render408Board();
 }
 
 function bindSettings() {
@@ -748,10 +1018,39 @@ function bindExport() {
       showToast("导出失败，请稍后再试。", "error");
     }
   });
+  $("#import-data").addEventListener("click", () => $("#import-file").click());
+  $("#import-file").addEventListener("change", async () => {
+    const file = $("#import-file").files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== "object" || !parsed.progress || !Array.isArray(parsed.reviews) || !Array.isArray(parsed.plans)) {
+        throw new Error("Invalid backup shape");
+      }
+      const imported = normalizeState(parsed);
+      if (!window.confirm("导入会覆盖当前浏览器中的全部学习数据，确定继续吗？")) return;
+      const previousState = state;
+      state = imported;
+      if (!saveState("备份已导入")) {
+        state = previousState;
+        return;
+      }
+      reviewDirty = false;
+      weeklyDirty = false;
+      renderAll();
+      loadReviewForm($("#review-date").value || toDateKey());
+    } catch (error) {
+      showToast("导入失败：请选择由本网站导出的 JSON 备份。", "error");
+    } finally {
+      $("#import-file").value = "";
+    }
+  });
 }
 
 function renderAll() {
   syncProgressControls();
+  render408Board();
+  filterQuickReference();
   renderHistory();
   renderPlans();
   loadWeeklyReview($("#week-start").value || getWeekStart());
@@ -759,6 +1058,7 @@ function renderAll() {
 
 function init() {
   bindProgressControls();
+  bind408Features();
   bindSettings();
   bindReview();
   bindHistory();
@@ -792,6 +1092,7 @@ function init() {
     saveReviewDraft(activeReviewDate);
     saveWeeklyDraft(activeWeekStart);
   });
+  window.setInterval(updateOverview, 60000);
 
   if (loadWarning) showToast(loadWarning, "error");
 }
